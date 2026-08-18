@@ -18,3 +18,18 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# Database dumps
+*.sql
+
+# Local AI Agent configuration
+.agents/
+
+# System / OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Additional logs
+*.log
+

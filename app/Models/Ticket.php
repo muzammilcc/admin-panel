@@ -104,12 +104,15 @@ class Ticket extends Model
                 if (isset($response['error_message'])) {
                     return [];
                 }
-                $ticketData = $response['data'];
-                foreach ($ticketData as $key => $value) {
-                    $ticketData[$key]['attachments'] = '';
+                $ticketData = $response['data'] ?? [];
+                if (is_array($ticketData)) {
+                    foreach ($ticketData as $key => $value) {
+                        $ticketData[$key]['attachments'] = '';
+                    }
+                    return $ticketData;
                 }
-                return $ticketData;
             }
+            return [];
         } catch (\Throwable $th) {
             return [];
         }

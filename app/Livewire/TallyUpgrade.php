@@ -24,16 +24,12 @@ class TallyUpgrade extends Component implements HasForms
     public $selectedNewVersion;
 
 
-    public function mount()
-    {
-        $this->form->fill();
-    }
-
     public function form(Form $form): Form
     {
-        $all_tally_version = json_decode(Auth::user()['user_data']['tally_version_dom'], true) ?? [];
+        $tallyDomJson = Auth::user()['user_data']['tally_version_dom'] ?? '[]';
+        $all_tally_version = is_string($tallyDomJson) ? (json_decode($tallyDomJson, true) ?? []) : (is_array($tallyDomJson) ? $tallyDomJson : []);
         $limit = 5;
-        $tallyVersionDOM = array_slice($all_tally_version, 0, $limit);
+        $tallyVersionDOM = is_array($all_tally_version) ? array_slice($all_tally_version, 0, $limit) : [];
 
         return $form
             ->schema([

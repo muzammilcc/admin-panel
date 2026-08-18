@@ -16,7 +16,7 @@ class BackupResource extends Resource
     protected static ?string $label = 'Backup/Restore';
 
     protected static ?string $navigationIcon = 'heroicon-o-cloud-arrow-down';
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 4;
     public static function form(Form $form): Form
     {
         return $form

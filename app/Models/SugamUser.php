@@ -76,28 +76,32 @@ class SugamUser extends Model
                     return [];
                 }
 
-                $sugamUserData = $response['data'];
+                $sugamUserData = $response['data'] ?? [];
 
-                $listOfPagination = $response['meta']['last_page'];
-                $startOfPagination = $response['meta']['from'] + 1;
-                $paginationPath = $response['meta']['path'];
+                $listOfPagination = $response['meta']['last_page'] ?? 1;
+                $startOfPagination = ($response['meta']['from'] ?? 0) + 1;
+                $paginationPath = $response['meta']['path'] ?? '';
                 $mergedData = [];
                 for ($currentPage = $startOfPagination; $currentPage <= $listOfPagination; $currentPage++) {
+                    if (empty($paginationPath)) break;
                     $paginationResponse = Http::withHeaders([
                         'Accept' => 'application/json',
                         'Authorization' => 'Bearer ' . $user->token,
                         'Content-Type' => 'application/json',
                     ])->post($paginationPath . "?page=" . $currentPage, $sugamRequestData);
                     if ($paginationResponse->successful()) {
-                        $responseData = $paginationResponse->json()['data'];
+                        $responseData = $paginationResponse->json()['data'] ?? [];
                         $mergedData[] = $responseData;
                     }
                 }
 
-                $finalResponseData = array_merge(array_merge(...$mergedData), $sugamUserData);
+                $allMerged = count($mergedData) > 0 ? array_merge(...$mergedData) : [];
+                $finalResponseData = array_merge($allMerged, $sugamUserData);
                 $get_status = SugamTallyAPI::getLiveStatusUsr($finalResponseData);
-                return $get_status;
+                return is_array($get_status) ? $get_status : [];
             }
+
+            return [];
         } catch (\Throwable $th) {
             return [];
         }
