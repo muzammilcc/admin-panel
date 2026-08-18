@@ -65,8 +65,7 @@ class AdminLogin
 
         $status  = $body['status'] ?? '401';
 
-        if ($status  == 401) {
-            self::throwInvalidMessage();
+        if ($status == 401 || !$response->successful()) {
             return false;
         }
 

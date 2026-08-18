@@ -44,14 +44,28 @@ class DatabaseSeeder extends Seeder
             //         $table->enum('CredFlow', [0, 1])->nullable()->default('0');
             //     });
             // }
-        }
-
-
-        // \App\Models\User::factory(10)->create();
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        \App\Models\User::updateOrCreate(
+            ['user_name' => 'admin'],
+            [
+                'name' => 'Local Admin',
+                'sugam_user_id' => 'local-admin-001',
+                'user_name' => 'admin',
+                'password' => \Illuminate\Support\Facades\Hash::make('admin@123'),
+                'sugam_url' => 'http://localhost',
+                'token' => 'local-test-token-12345',
+                'user_data' => [
+                    'id' => 'local-admin-001',
+                    'name' => 'Local Admin',
+                    'user_name' => 'admin',
+                    'account_id' => 'local-account-001',
+                    'account_name' => 'Local Test Account',
+                    'sugam_url' => 'http://localhost',
+                    'toc_server_ip_c' => '127.0.0.1',
+                    'toc_gateway_server_ip_c' => '127.0.0.1',
+                    'start_date' => '2024-01-01',
+                    'end_date' => '2030-12-31',
+                ],
+            ]
+        );
     }
 }

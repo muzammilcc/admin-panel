@@ -85,6 +85,13 @@ class Login extends BaseAuth
 
         $userData = $loginResponse['user'] ?? null;
         if (is_null($userData)) {
+            if (Filament::auth()->attempt($this->getCredentialsFromFormData($data), $data['remember'] ?? false)) {
+                $user = Filament::auth()->user();
+                session()->regenerate();
+                session(['userDetail' => $user['sugam_url'] ?? 'http://localhost']);
+                return app(LoginResponse::class);
+            }
+
             $this->throwFailureValidationException();
         }
 

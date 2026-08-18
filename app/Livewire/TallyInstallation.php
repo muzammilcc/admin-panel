@@ -15,11 +15,10 @@ class TallyInstallation extends Component
 
     public $selectedOption = null;
 
-    public $options = [];
-
     public function mount()
     {
-        $tallyVersionDOM = json_decode(Auth::user()['user_data']['tally_version_dom']) ?? [];
+        $tallyDomJson = Auth::user()['user_data']['tally_version_dom'] ?? '[]';
+        $tallyVersionDOM = is_string($tallyDomJson) ? (json_decode($tallyDomJson, true) ?? []) : (is_array($tallyDomJson) ? $tallyDomJson : []);
         $this->options = $tallyVersionDOM;
     }
 

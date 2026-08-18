@@ -39,7 +39,7 @@
                         <td>
                             <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
                                 <span
-                                    class="text-md font-semibold tracking-tight text-gray-950 dark:text-white">{{ date_format(date_create($userData['start_date']), 'M j, Y') . ' To ' . date_format(date_create($userData['end_date']), 'M j, Y') }}</span>
+                                    class="text-md font-semibold tracking-tight text-gray-950 dark:text-white">{{ (!empty($userData['start_date']) && !empty($userData['end_date'])) ? (date_format(date_create($userData['start_date']), 'M j, Y') . ' To ' . date_format(date_create($userData['end_date']), 'M j, Y')) : 'N/A' }}</span>
                             </p>
                         </td>
                     </tr>
@@ -70,7 +70,7 @@
                         <td>
                             <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
                                 <span
-                                    class="text-md font-semibold tracking-tight text-gray-950 dark:text-white">{{ $userData['active_users'] }}</span>
+                                    class="text-md font-semibold tracking-tight text-gray-950 dark:text-white">{{ $userData['active_users'] ?? 'N/A' }}</span>
                             </p>
                         </td>
                     </tr>

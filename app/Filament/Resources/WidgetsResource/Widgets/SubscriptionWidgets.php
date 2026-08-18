@@ -15,11 +15,11 @@ class SubscriptionWidgets extends Widget
 
     public function getData(): array
     {
-        $userData = Auth::user()->user_data;
+        $userData = Auth::user()->user_data ?? [];
         return [
-            'activeUsers' => $userData['active_users'],
-            'startDate' => $userData['start_date'],
-            'endDate' => $userData['end_date'],
+            'activeUsers' => $userData['active_users'] ?? 'N/A',
+            'startDate' => $userData['start_date'] ?? null,
+            'endDate' => $userData['end_date'] ?? null,
 
         ];
     }
